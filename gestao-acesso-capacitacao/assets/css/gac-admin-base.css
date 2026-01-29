@@ -1,0 +1,1546 @@
+/* =========================
+   Paleta de Medalhas (conforme medalhas.html)
+   ========================= */
+:root{
+  --gac-medal-bronze: #736063;
+  --gac-medal-silver: #476F82;
+  --gac-medal-gold: #F8D48D;
+  --gac-medal-platinum: #DEBE7F;
+  --gac-medal-diamond: #077391;
+  --gac-medal-empty: rgba(96, 96, 98, 0.25);
+}
+
+/*!
+ * GAC – Design System (CSS Único)
+ * Base visual única para Painel do Gestor (referência) e Painel do Profissional (front).
+ *
+ * Paleta:
+ * Primárias: #025C75, #606062
+ * Secundárias: #47373A, #2E4C59, #077391, #088694, #736063, #476F82, #067078, #F8D48D, #DEBE7F
+ * Branco liberado para fundos e legibilidade.
+ *
+ * @since 13.9.0
+ */
+
+/* =========================
+   1) TOKENS
+   ========================= */
+:root{
+  --gac-primary: #025C75;
+  --gac-neutral: #606062;
+
+  --gac-s1: #47373A;
+  --gac-s2: #2E4C59;
+  --gac-s3: #077391;
+  --gac-s4: #088694;
+  --gac-s5: #736063;
+  --gac-s6: #476F82;
+  --gac-s7: #067078;
+  --gac-s8: #F8D48D;
+  --gac-s9: #DEBE7F;
+
+  --gac-bg: #ffffff;
+  --gac-bg-soft: rgba(96, 96, 98, 0.06);
+  --gac-bg-soft-2: rgba(96, 96, 98, 0.10);
+
+  --gac-text: #2E4C59;
+  --gac-text-muted: rgba(46, 76, 89, 0.78);
+
+  --gac-border: rgba(96, 96, 98, 0.22);
+  --gac-border-strong: rgba(96, 96, 98, 0.35);
+
+  --gac-radius: 10px;
+  --gac-radius-sm: 8px;
+
+  --gac-shadow: 0 1px 2px rgba(46, 76, 89, 0.08);
+  --gac-shadow-2: 0 6px 16px rgba(46, 76, 89, 0.10);
+
+  --gac-space-1: 6px;
+  --gac-space-2: 10px;
+  --gac-space-3: 14px;
+  --gac-space-4: 18px;
+  --gac-space-5: 24px;
+
+  --gac-control-height: 40px;
+  --gac-control-padding-x: 12px;
+  --gac-control-radius: 10px;
+  --gac-checkbox-size: 18px;
+
+  --gac-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+/* =========================
+   2) ESCOPO
+   ========================= */
+.gac-ui{
+  font-family: var(--gac-font);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--gac-text);
+}
+
+.gac-ui *{
+  box-sizing: border-box;
+}
+
+/* Surface padrão (branco com borda cinza) */
+.gac-ui .container{
+  background: var(--gac-surface);
+  border: 1px solid var(--gac-border);
+  border-radius: 14px;
+  padding: 18px 18px 22px;
+  margin-top: 14px;
+}
+
+.gac-ui a{
+  color: var(--gac-primary);
+  text-decoration: none;
+}
+
+.gac-ui a:hover{
+  text-decoration: underline;
+}
+
+.gac-ui h1,
+.gac-ui h2,
+.gac-ui h3{
+  color: var(--gac-primary);
+  letter-spacing: -0.2px;
+}
+
+.gac-ui h1{
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 0 0 var(--gac-space-4);
+}
+
+.gac-ui h2{
+  font-size: 20px;
+  margin: 0 0 var(--gac-space-3);
+}
+
+.gac-ui h3{
+  font-size: 16px;
+  margin: 0 0 var(--gac-space-2);
+}
+
+.gac-ui p{
+  margin: 0 0 var(--gac-space-3);
+  color: var(--gac-text-muted);
+}
+
+/* Containers */
+.gac-ui .gac-card,
+.gac-ui .postbox,
+.gac-ui .gac-panel,
+.gac-ui .gac-panel__content,
+.gac-ui .gac-panel__header{
+  background: var(--gac-bg);
+}
+
+.gac-ui .gac-card{
+  border: 1px solid var(--gac-border);
+  border-radius: var(--gac-radius);
+  padding: var(--gac-space-4);
+  box-shadow: var(--gac-shadow);
+}
+
+.gac-ui .gac-section{
+  background: var(--gac-bg);
+  border: 1px solid var(--gac-border);
+  border-radius: var(--gac-radius);
+  padding: var(--gac-space-4);
+  box-shadow: var(--gac-shadow);
+  margin-bottom: var(--gac-space-4);
+}
+
+.gac-ui .gac-muted{
+  color: var(--gac-text-muted);
+}
+
+/* =========================
+   3) TABS (ADMIN + FRONT)
+   ========================= */
+
+/* Admin (nav-tab) */
+.gac-ui .nav-tab-wrapper{
+  background: var(--gac-bg-soft);
+  border-bottom: 1px solid var(--gac-border);
+  padding: 10px 10px 0;
+  margin: 0 0 var(--gac-space-4);
+}
+
+.gac-ui .nav-tab-wrapper .nav-tab{
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  color: var(--gac-text);
+  padding: 10px 14px;
+  margin: 0 8px 0 0;
+  border-top-left-radius: var(--gac-radius-sm);
+  border-top-right-radius: var(--gac-radius-sm);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gac-ui .nav-tab-wrapper .nav-tab:hover{
+  background: rgba(255,255,255,0.75);
+  border-color: var(--gac-border);
+  text-decoration: none;
+}
+
+.gac-ui .nav-tab-wrapper .nav-tab.nav-tab-active{
+  background: var(--gac-bg);
+  border-color: var(--gac-border);
+  color: var(--gac-primary);
+  box-shadow: var(--gac-shadow);
+  position: relative;
+  top: 1px;
+}
+
+/* Front (gac-tabs) */
+.gac-ui .gac-tabs{
+  background: var(--gac-bg-soft);
+  border-bottom: 1px solid var(--gac-border);
+  padding: 10px 10px 0;
+  margin: 0 0 var(--gac-space-4);
+  border-top-left-radius: var(--gac-radius);
+  border-top-right-radius: var(--gac-radius);
+}
+
+.gac-ui .gac-tabs .
+/* Settings page (Configurações) – aplica o mesmo ritmo do Admin (Cadastro) */
+.gac-ui.gac-settings-page .gac-panel-title{
+  margin: 0 0 var(--gac-space-4);
+}
+
+.gac-ui.gac-settings-page .nav-tab-wrapper{
+  margin-top: var(--gac-space-4);
+  margin-bottom: var(--gac-space-5);
+  padding: 12px 12px 0;
+}
+
+.gac-ui.gac-settings-page .nav-tab-wrapper .nav-tab{
+  margin-right: 12px;
+}
+
+/* Espaço entre o título da aba e o conteúdo (evita tudo “grudado”) */
+.gac-ui.gac-settings-page .tab-content{
+  padding-top: var(--gac-space-2);
+}
+
+.gac-ui.gac-settings-page .tab-content h2{
+  margin-top: 0;
+  margin-bottom: var(--gac-space-3);
+}
+
+.gac-ui.gac-settings-page .tab-content p{
+  margin-top: 0;
+  margin-bottom: var(--gac-space-4);
+}
+
+/* Inputs numéricos compactos (Gamificação) */
+.gac-ui.gac-settings-page .gac-input.gac-input--sm{
+  width: 120px;
+  max-width: 120px;
+  padding: 6px 10px;
+  height: 36px;
+}
+
+tab-button{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin: 0 8px 0 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  color: var(--gac-text);
+  border-top-left-radius: var(--gac-radius-sm);
+  border-top-right-radius: var(--gac-radius-sm);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.gac-ui .gac-tabs .tab-button:hover{
+  background: rgba(255,255,255,0.75);
+  border-color: var(--gac-border);
+  text-decoration: none;
+}
+
+.gac-ui .gac-tabs .tab-button.active{
+  background: var(--gac-bg);
+  border-color: var(--gac-border);
+  color: var(--gac-primary);
+  box-shadow: var(--gac-shadow);
+  position: relative;
+  top: 1px;
+}
+
+/* Tab content wrapper (optional, if exists) */
+.gac-ui .gac-tab-content,
+.gac-ui .gac-panel__content{
+  border: 1px solid var(--gac-border);
+  border-radius: var(--gac-radius);
+  background: var(--gac-bg);
+  padding: var(--gac-space-4);
+}
+
+/* =========================
+   4) TABLES
+   ========================= */
+.gac-ui table{
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.gac-ui .data-table,
+.gac-ui table.wp-list-table{
+  border: 1px solid var(--gac-border);
+  border-radius: var(--gac-radius);
+  overflow: hidden;
+  background: var(--gac-bg);
+  box-shadow: var(--gac-shadow);
+}
+
+.gac-ui .data-table thead th,
+.gac-ui table.wp-list-table thead th{
+  background: var(--gac-bg-soft);
+  color: var(--gac-text);
+  font-weight: 600;
+  border-bottom: 1px solid var(--gac-border);
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.gac-ui .data-table tbody td,
+.gac-ui table.wp-list-table tbody td{
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(96, 96, 98, 0.14);
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.gac-ui .data-table tbody tr:last-child td,
+.gac-ui table.wp-list-table tbody tr:last-child td{
+  border-bottom: none;
+}
+
+.gac-ui .data-table tbody tr:hover td,
+.gac-ui table.wp-list-table tbody tr:hover td{
+  background: rgba(96, 96, 98, 0.04);
+}
+
+
+
+/* Zebra (suave) para melhorar leitura */
+.gac-ui .data-table tbody tr:nth-child(even) td,
+.gac-ui table.wp-list-table tbody tr:nth-child(even) td{
+  background: rgba(96, 96, 98, 0.02);
+}
+/* =========================
+   5) FORMS
+   ========================= */
+.gac-ui label{
+  font-weight: 600;
+  color: var(--gac-text);
+}
+
+.gac-ui input[type="text"],
+.gac-ui input[type="email"],
+.gac-ui input[type="password"],
+.gac-ui input[type="number"],
+.gac-ui select:not(.gac-year-select){
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--gac-border);
+  border-radius: var(--gac-control-radius);
+  padding: 0 var(--gac-control-padding-x);
+  height: var(--gac-control-height);
+  line-height: calc(var(--gac-control-height) - 2px);
+  font-size: 14px;
+  background: #fff;
+  color: var(--gac-text);
+}
+
+/* Inputs numéricos: tamanho técnico (global) */
+.gac-ui input[type="number"]{
+  width: 100%;
+  max-width: 160px;
+  min-width: 84px;
+  text-align: center;
+}
+
+/* Exceção opcional: quando precisar de input numérico largo */
+.gac-ui input[type="number"].gac-number-wide{
+  max-width: none;
+}
+
+
+
+.gac-ui textarea{
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--gac-border);
+  border-radius: var(--gac-control-radius);
+  padding: 10px var(--gac-control-padding-x);
+  font-size: 14px;
+  background: #fff;
+  color: var(--gac-text);
+}
+
+/* Checkbox padrão do sistema */
+.gac-ui input[type="checkbox"]{
+  width: var(--gac-checkbox-size);
+  height: var(--gac-checkbox-size);
+  border-radius: 4px;
+  accent-color: var(--gac-primary);
+  vertical-align: middle;
+}
+
+
+.gac-ui textarea{
+  min-height: 90px;
+}
+
+.gac-ui input:focus,
+.gac-ui select:focus,
+.gac-ui textarea:focus{
+  outline: none;
+  border-color: rgba(2, 92, 117, 0.55);
+  box-shadow: 0 0 0 3px rgba(2, 92, 117, 0.12);
+}
+
+/* WP notices inside .gac-ui - soften */
+.gac-ui .notice{
+  border-radius: var(--gac-radius);
+}
+
+/* =========================
+   6) BUTTONS
+   ========================= */
+.gac-ui .button,
+.gac-ui button,
+.gac-ui input[type="submit"]{
+  border-radius: 10px;
+}
+
+.gac-ui .button.button-primary,
+.gac-ui button.button-primary,
+.gac-ui input[type="submit"].button-primary{
+  background: var(--gac-primary);
+  border-color: var(--gac-primary);
+  color: #fff;
+}
+
+.gac-ui .button.button-primary:hover,
+.gac-ui button.button-primary:hover,
+.gac-ui input[type="submit"].button-primary:hover{
+  background: var(--gac-s3);
+  border-color: var(--gac-s3);
+  color: #fff;
+}
+
+/* =========================
+   7) STATUS PILLS
+   ========================= */
+.gac-ui .gac-status{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--gac-border);
+  background: rgba(96, 96, 98, 0.06);
+  color: var(--gac-text);
+  white-space: nowrap;
+}
+
+.gac-ui .gac-status--pendente{
+  background: rgba(222, 190, 127, 0.28);
+  border-color: rgba(222, 190, 127, 0.55);
+  color: var(--gac-s1);
+}
+
+.gac-ui .gac-status--finalizado{
+  background: rgba(8, 134, 148, 0.12);
+  border-color: rgba(8, 134, 148, 0.35);
+  color: var(--gac-s7);
+}
+
+.gac-ui .gac-status--disputa{
+  background: rgba(248, 212, 141, 0.24);
+  border-color: rgba(248, 212, 141, 0.55);
+  color: var(--gac-s1);
+}
+
+/* =========================
+   8) PAGINAÇÃO (base)
+   ========================= */
+.gac-ui .gac-pagination,
+.gac-ui .tablenav-pages{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: var(--gac-space-4);
+  color: var(--gac-text-muted);
+}
+
+.gac-ui .gac-pagination a,
+.gac-ui .tablenav-pages a{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--gac-border);
+  border-radius: 10px;
+  background: #fff;
+  text-decoration: none;
+  color: var(--gac-text);
+}
+
+.gac-ui .gac-pagination a:hover,
+.gac-ui .tablenav-pages a:hover{
+  border-color: var(--gac-border-strong);
+  background: var(--gac-bg-soft);
+}
+
+.gac-ui .gac-pagination .is-current,
+.gac-ui .tablenav-pages .current{
+  border-color: rgba(2, 92, 117, 0.40);
+  background: rgba(2, 92, 117, 0.08);
+  color: var(--gac-primary);
+  font-weight: 700;
+}
+
+/* =========================
+   9) GAMIFICAÇÃO (compacta + padrão)
+   ========================= */
+.gac-ui .gac-month-grid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+@media (max-width: 1200px){
+  .gac-ui .gac-month-grid{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px){
+  .gac-ui .gac-month-grid{
+    grid-template-columns: 1fr;
+  }
+}
+.gac-ui .gac-month{
+border: 1px solid var(--gac-border);
+  border-radius: var(--gac-radius);
+  background: #fff;
+  box-shadow: var(--gac-shadow);
+  padding: 9px;
+}
+
+.gac-ui .gac-month h3{
+margin: 0 0 5px;
+  font-size: 12px;
+  color: var(--gac-primary);
+}
+
+.gac-ui .gac-grid-2{
+display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+@media (max-width: 600px){
+  .gac-ui .gac-grid-2{
+    grid-template-columns: 1fr;
+  }
+}
+
+.gac-ui .gac-medal-card{
+border: 1px solid rgba(96, 96, 98, 0.18);
+  border-radius: var(--gac-radius-sm);
+  background: rgba(96, 96, 98, 0.04);
+  padding: 5px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+
+.gac-ui .gac-medal-card:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--gac-shadow-2);
+  border-color: rgba(2, 92, 117, 0.32);
+  text-decoration: none;
+}
+
+.gac-ui .gac-medal-wrap{
+display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 5px;
+  align-items: center;
+}
+
+.gac-ui .gac-medal-wrap img{
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+
+.gac-ui .gac-medal-icon{
+  width: 32px !important;
+  height: 32px !important;
+  max-width: 32px !important;
+  max-height: 32px !important;
+  color: var(--gac-primary);
+  flex: 0 0 auto;
+}
+
+.gac-ui .gac-medal-title{
+font-weight: 700;
+  color: var(--gac-text);
+  font-size: 10px;
+  margin-bottom: 1px;
+}
+
+.gac-ui .gac-medal-meta{
+font-size: 10px;
+  color: var(--gac-text-muted);
+}
+
+/* =========================
+   10) PEQUENOS AJUSTES ADMIN
+   ========================= */
+.gac-ui .gac-admin-dashboard-body{
+  padding-top: var(--gac-space-3);
+}
+
+
+
+/* Manager page (Gestor) – aplica o mesmo ritmo do Admin (Cadastro) */
+.gac-ui.gac-manager-page .gac-panel-title{
+  margin: 0 0 var(--gac-space-4);
+}
+
+.gac-ui.gac-manager-page .nav-tab-wrapper{
+  margin-top: var(--gac-space-4);
+  margin-bottom: var(--gac-space-5);
+  padding: 12px 12px 0;
+}
+
+.gac-ui.gac-manager-page .tab-content{
+  padding-top: var(--gac-space-2);
+}
+
+.gac-ui.gac-manager-page .tab-content h2{
+  margin-top: 0;
+  margin-bottom: var(--gac-space-3);
+}
+
+/* Professional page (Profissional) – alinha ao padrão Admin */
+.gac-ui.gac-professional-page .gac-panel-title{
+  margin: 0 0 var(--gac-space-4);
+}
+
+.gac-ui.gac-professional-page .nav-tab-wrapper{
+  margin-top: var(--gac-space-4);
+  margin-bottom: var(--gac-space-5);
+  padding: 12px 12px 0;
+}
+
+.gac-ui.gac-professional-page .tab-content{
+  padding-top: var(--gac-space-2);
+}
+
+.gac-ui.gac-professional-page .tab-content h2{
+  margin-top: 0;
+  margin-bottom: var(--gac-space-3);
+}
+
+
+/* =========================
+   STATUS PILLS
+   ========================= */
+.gac-ui .status-tag{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  border: 1px solid rgba(96,96,98,0.20);
+  background: rgba(96,96,98,0.08);
+  color: var(--gac-text, #2E4C59);
+  white-space: nowrap;
+}
+
+/* Variantes (suaves) – usando paleta */
+.gac-ui .status-tag.status-pendente{
+  background: rgba(248,212,141,0.45);
+  border-color: rgba(248,212,141,0.70);
+  color: #47373A;
+}
+
+.gac-ui .status-tag.status-disputa{
+  background: rgba(222,190,127,0.35);
+  border-color: rgba(222,190,127,0.65);
+  color: #47373A;
+}
+
+.gac-ui .status-tag.status-julgamento{
+  background: rgba(8,134,148,0.12);
+  border-color: rgba(8,134,148,0.35);
+  color: #025C75;
+}
+
+.gac-ui .status-tag.status-finalizado,
+.gac-ui .status-tag.status-concluido{
+  background: rgba(7,112,120,0.10);
+  border-color: rgba(7,112,120,0.30);
+  color: #025C75;
+}
+
+
+/* Empty state */
+.gac-ui .gac-empty-state{
+  background: var(--gac-surface-muted);
+  border: 1px dashed rgba(96,96,98,0.28);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+.gac-ui .gac-empty-state p{ margin: 0; color: rgba(46,76,89,0.9); }
+
+/* Formulários (layout estilo Trocar Senha) */
+.gac-ui .form-config .form-group{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0;
+}
+.gac-ui .form-config .form-group label{
+  width: 180px;
+  margin: 0;
+  font-weight: 600;
+  color: var(--gac-primary);
+}
+.gac-ui .form-config .form-group input,
+.gac-ui .form-config .form-group select{
+  flex: 0 0 auto;
+}
+.gac-ui .form-config .form-group input[type="text"],
+.gac-ui .form-config .form-group input[type="email"]{
+  width: 520px;
+  max-width: 520px;
+}
+.gac-ui .form-config .form-group select{
+  width: 180px;
+  max-width: 180px;
+}
+.gac-ui .form-config button[type="submit"],
+.gac-ui .form-config .button{
+  margin-top: 12px;
+}
+
+/* Botões: garantir que não herdem max-width de inputs */
+.gac-ui button,
+.gac-ui .button{
+  max-width: none;
+}
+
+
+
+/* =========================
+   Painel Global – Filtros (Admin)
+   ========================= */
+.gac-ui .gac-filter-card{
+  width: 50%;
+  max-width: 640px;
+  min-width: 420px;
+  margin: 16px 0;
+}
+
+.gac-ui .gac-filter-row{
+  display: grid;
+  grid-template-columns: 1fr; /* status em cima, profissional embaixo, botão por último */
+  gap: 12px;
+  align-items: stretch;
+}
+
+.gac-ui .gac-filter-row .gac-field label{
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.gac-ui .gac-filter-row select{
+  width: 100%;
+}
+
+.gac-ui .gac-filter-row .gac-field--action{
+  display: flex;
+  justify-content: flex-start;
+}
+
+.gac-ui .gac-btn{
+  margin-top: 6px; /* botão mais embaixo, sem grudar */
+}
+
+@media (max-width: 1200px){
+  .gac-ui .gac-filter-card{ width: 70%; }
+}
+
+@media (max-width: 782px){
+  .gac-ui .gac-filter-card{ width: 100%; min-width: 0; max-width: none; }
+}
+
+.gac-ui .gac-icon{
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+
+/* =========================================================
+   GAC – Gamificação (Admin: Tabela)
+   Ajustes: cabeçalho com medalhas outline centralizadas
+   ========================================================= */
+.gac-ui .gac-table.gac-table--gamification thead th.gac-th-center{
+  text-align: center;
+  vertical-align: middle;
+}
+
+.gac-ui .gac-table.gac-table--gamification thead th.gac-th-left{
+  text-align: left;
+}
+
+.gac-ui .gac-gamification-colhead{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.gac-ui .gac-gamification-icon{
+  width: 52px;
+  height: 52px;
+  color: var(--gac-neutral);
+}
+
+.gac-ui .gac-gamification-coltitle{
+  font-weight: 700;
+}
+
+/* Inputs centralizados nas colunas */
+.gac-ui .gac-table.gac-table--gamification td:nth-child(2),
+.gac-ui .gac-table.gac-table--gamification td:nth-child(3){
+  text-align: center;
+}
+
+.gac-ui .gac-table.gac-table--gamification td:nth-child(2) input,
+.gac-ui .gac-table.gac-table--gamification td:nth-child(3) input{
+  margin-left: auto;
+  margin-right: auto;
+  display: inline-block;
+}
+
+
+/* =========================
+   Gamificação – Painel do Profissional
+   ========================= */
+.gac-ui .gac-panel-title{
+  margin: 0 0 6px;
+}
+
+.gac-ui .gac-year-form{
+  margin-top: 10px;
+}
+
+.gac-ui .gac-year-label{
+  font-weight: 800;
+  margin-right: 8px;
+}
+
+.gac-ui .gac-month-items{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.gac-ui .gac-month-item{
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  border: 1px solid var(--gac-border);
+  background: #fff;
+  border-radius: var(--gac-radius);
+  padding: 10px;
+}
+
+.gac-ui .gac-month-item__icon{
+  width: 44px;
+  height: 44px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  flex: 0 0 44px;
+  opacity: 1;
+}
+
+.gac-ui .gac-month-item__icon--contribution{
+  transform: rotate(45deg);
+}
+
+.gac-ui .gac-month-item__meta{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gac-ui .gac-month-item__label{
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--gac-primary);
+}
+
+.gac-ui .gac-month-item__value{
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1;
+  color: #111827;
+}
+
+.gac-ui .gac-medal-type-empty{
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.gac-ui .gac-medal-type-bronze{ background-image: url("../img/medals/medal-bronze.png"); }
+.gac-ui .gac-medal-type-silver{ background-image: url("../img/medals/medal-silver.png"); }
+.gac-ui .gac-medal-type-gold{ background-image: url("../img/medals/medal-gold.png"); }
+.gac-ui .gac-medal-type-platinum{ background-image: url("../img/medals/medal-platinum.png"); }
+.gac-ui .gac-medal-type-diamond{ background-image: url("../img/medals/medal-diamond.png"); }
+.gac-ui .gac-medal-type-empty{ background-image: url("../img/medals/medal-empty.png"); }
+
+.gac-ui .gac-gamification-summary__row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gac-ui .gac-gamification-summary__breakdown{
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.gac-ui .gac-gamification-legend{
+  margin-top: 10px;
+  color: #4b5563;
+  font-size: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.gac-ui .gac-info-icon{
+  line-height: 1;
+}
+
+
+/* =========================
+   Gamificação – Legenda (Admin)
+   ========================= */
+.gac-ui .gac-gamification-info{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  color: #4b5563;
+  font-size: 12px;
+  margin: 6px 0 12px;
+  flex-wrap: wrap;
+}
+
+.gac-ui .gac-gamification-info__swatches{
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.gac-ui .gac-gamification-swatch{
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+}
+
+
+
+
+/* =========================
+   Gamificação – Painel do Profissional (ajustes finos)
+   ========================= */
+.gac-ui .gac-month{
+  padding: 10px; /* diminui laterais */
+}
+
+.gac-ui .gac-month-item{
+  padding: 12px 14px;
+}
+
+.gac-ui .gac-month-item__meta{
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gac-ui .gac-month-item__value{
+  font-size: 28px;
+  color: var(--gac-primary); /* mesmo tom do texto */
+}
+
+
+
+/* =========================
+   Empty states (padrão)
+   ========================= */
+.gac-ui .no-data-message{
+  padding: 18px;
+  text-align: center;
+  color: #4b5563;
+}
+
+.gac-ui .no-data-message i{
+  display: inline-block;
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: var(--gac-primary);
+}
+
+.gac-ui .gac-empty-state{
+  padding: 18px;
+  text-align: center;
+  color: #4b5563;
+}
+
+
+
+/* =========================
+   Gamificação – Info no canto (Admin + Profissional)
+   ========================= */
+.gac-ui .gac-gamification-table-wrap{
+  position: relative;
+}
+
+.gac-ui .gac-gamification-info{
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  margin: 0;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--gac-border);
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+.gac-ui .gac-gamification-grid-wrap{
+  position: relative;
+}
+
+.gac-ui .gac-gamification-grid-info{
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: #4b5563;
+  font-size: 12px;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--gac-border);
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+.gac-ui .gac-month-grid{
+  padding-top: 36px; /* espaço para o badge do canto */
+}
+
+
+
+/* =========================
+   Links de ajuda (ℹ️) + espaçamentos
+   ========================= */
+.gac-ui .gac-tab-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gac-ui .gac-help-link{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--gac-border);
+  background: #fff;
+  color: var(--gac-primary);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.gac-ui .gac-form-actions{
+  margin-top: 18px;
+}
+
+.gac-ui .gac-btn-spaced{
+  margin-top: 10px;
+}
+.gac-ui .gac-checkbox{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* =========================
+   Tabela Gamificação (Admin) – linhas/colunas visíveis
+   ========================= */
+.gac-ui .gac-table.gac-table--gamification{
+  width: 100%;
+  border-collapse: collapse;
+}
+.gac-ui .gac-table.gac-table--gamification th,
+.gac-ui .gac-table.gac-table--gamification td{
+  border: 1px solid var(--gac-border);
+}
+
+/* Botão salvar com mais respiro */
+.gac-ui .gac-form-actions .button{
+  margin-top: 14px;
+  margin-bottom: 16px;
+}
+
+/* Galeria de medalhas nas páginas de ajuda */
+.gac-ui .gac-medal-gallery{
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.gac-ui .gac-medal-gallery__item{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #4b5563;
+}
+.gac-ui .gac-medal-gallery__item img{
+  width: 42px;
+  height: 42px;
+}
+
+.gac-ui .gac-gamification-info{ display:none !important; }
+
+/* Ajuste: botão salvar mais afastado da tabela */
+.gac-ui .gac-table.gac-table--gamification{
+  margin-bottom: 18px;
+}
+.gac-ui .gac-form-actions{
+  margin-top: 18px;
+  padding-bottom: 18px;
+}
+
+
+
+/* =========================
+   Refinos gerais de espaçamento e consistência
+   ========================= */
+
+/* Atividades e Ranking (Gestor): cards brancos */
+.gac-ui .gac-card{
+  background: #fff;
+}
+
+/* Novo Feedback: checkbox e botão mais abaixo */
+.gac-ui .gac-form-row{
+  margin-top: 18px;
+}
+.gac-ui .gac-form-actions{
+  margin-top: 22px;
+  padding-bottom: 22px;
+}
+
+/* Julgamento: botão final mais afastado do campo */
+.gac-ui .gac-btn-spaced{
+  margin-top: 14px;
+}
+
+/* Gamificação (Profissional): topo em coluna e sem duplicação */
+.gac-ui .gac-gamification-topbar{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 12px 0 14px;
+}
+.gac-ui .gac-gamification-topbar__left{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gac-ui .gac-gamification-topbar__breakdown > div{
+  display: block;
+}
+
+/* Legenda sempre no topo */
+.gac-ui .gac-gamification-topbar__legend{
+  margin-top: 6px;
+}
+
+/* Remove qualquer bloco de resumo duplicado se ainda existir */
+.gac-ui .gac-gamification-summary{
+  display: none !important;
+}
+
+
+
+/* =========================
+   Gamificação (Profissional) – layout topo + ícones medalha (marca d'água)
+   ========================= */
+.gac-ui .gac-gamification-topbar{
+  display: block;
+  margin: 12px 0 14px;
+}
+
+.gac-ui .gac-gamification-topbar__left{
+  display: block;
+}
+
+.gac-ui .gac-gamification-topbar__breakdown{
+  margin-top: 8px;
+}
+
+.gac-ui .gac-gamification-topbar__breakdown > div{
+  display: block;
+  margin-top: 6px;
+}
+
+.gac-ui .gac-gamification-topbar__right{
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gac-ui .gac-gamification-topbar__legend{
+  margin-top: 0;
+}
+
+.gac-ui .gac-month-grid{
+  margin-top: 14px;
+}
+
+.gac-ui .gac-medal-icon{
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  opacity: 1;
+}
+
+.gac-ui .gac-medal-svg{
+  width: 44px;
+  height: 44px;
+}
+
+.gac-ui .gac-medal-type-bronze{ color: var(--gac-medal-bronze); }
+.gac-ui .gac-medal-type-silver{ color: var(--gac-medal-silver); }
+.gac-ui .gac-medal-type-gold{ color: var(--gac-medal-gold); }
+.gac-ui .gac-medal-type-platinum{ color: var(--gac-medal-platinum); }
+.gac-ui .gac-medal-type-diamond{ color: var(--gac-medal-diamond); }
+
+.gac-ui .gac-medal-type-empty{
+  color: var(--gac-medal-empty);
+  opacity: 0.55;
+}
+
+.gac-ui .gac-month-item{
+  gap: 12px;
+}
+
+
+/* =========================
+   Gamificação (Profissional) – topo alinhado
+   ========================= */
+.gac-ui .gac-gamification-topbar{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 10px 0 10px;
+}
+
+.gac-ui .gac-gamification-topbar__left{
+  flex: 0 0 auto;
+}
+
+.gac-ui .gac-gamification-topbar__total{
+  font-size: 16px;
+}
+
+.gac-ui .gac-gamification-topbar__right{
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.gac-ui .gac-gamification-topbar__breakdown{
+  margin-top: 0;
+}
+
+.gac-ui .gac-gamification-topbar__breakdown > div{
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.gac-ui .gac-month-grid{
+  margin-top: 10px;
+}
+
+
+/* Novo Feedback – checkbox alinhado */
+.gac-ui .gac-checkbox{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.gac-ui .gac-checkbox input[type="checkbox"]{
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--gac-primary);
+}
+
+
+/* Ajuda – galeria SVG */
+.gac-ui .gac-medal-gallery__svg{
+  width: 56px;
+  height: 56px;
+}
+.gac-ui .gac-medal-gallery__item.gac-medal-type-bronze{ color: var(--gac-medal-bronze); }
+.gac-ui .gac-medal-gallery__item.gac-medal-type-silver{ color: var(--gac-medal-silver); }
+.gac-ui .gac-medal-gallery__item.gac-medal-type-gold{ color: var(--gac-medal-gold); }
+.gac-ui .gac-medal-gallery__item.gac-medal-type-platinum{ color: var(--gac-medal-platinum); }
+.gac-ui .gac-medal-gallery__item.gac-medal-type-diamond{ color: var(--gac-medal-diamond); }
+
+
+/* =========================
+   Ajuda – Paleta (quadrado + nome)
+   ========================= */
+.gac-ui .gac-medal-palette{
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.gac-ui .gac-medal-palette__item{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.gac-ui .gac-medal-palette__swatch{
+  width: 120px;
+  height: 70px;
+  border-radius: 2px;
+}
+.gac-ui .gac-medal-palette__label{
+  font-size: 34px;
+  line-height: 1;
+}
+.gac-ui .gac-medal-palette__item.gac-medal-type-bronze .gac-medal-palette__swatch{ background: var(--gac-medal-bronze); }
+.gac-ui .gac-medal-palette__item.gac-medal-type-silver .gac-medal-palette__swatch{ background: var(--gac-medal-silver); }
+.gac-ui .gac-medal-palette__item.gac-medal-type-gold .gac-medal-palette__swatch{ background: var(--gac-medal-gold); }
+.gac-ui .gac-medal-palette__item.gac-medal-type-platinum .gac-medal-palette__swatch{ background: var(--gac-medal-platinum); }
+.gac-ui .gac-medal-palette__item.gac-medal-type-diamond .gac-medal-palette__swatch{ background: var(--gac-medal-diamond); }
+
+/* =========================
+   Gamificação (Profissional) – topo como referência
+   ========================= */
+.gac-ui .gac-gamification-topbar{
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 8px 0 8px;
+}
+.gac-ui .gac-gamification-topbar__total{
+  font-size: 18px;
+}
+.gac-ui .gac-gamification-topbar__metric{
+  font-size: 18px;
+  margin-top: 6px;
+}
+.gac-ui .gac-gamification-topbar__right{
+  text-align: right;
+}
+.gac-ui .gac-help-link--corner{
+  position: absolute;
+  right: 0;
+  top: -2px;
+}
+.gac-ui .gac-gamification-legend-row{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4b5563;
+  font-size: 13px;
+  margin: 6px 0 10px;
+}
+.gac-ui .gac-month-grid{
+  margin-top: 6px;
+}
+
+/* =========================
+   Novo Feedback – checkmark centralizado e maior
+   ========================= */
+.gac-ui .gac-checkbox input[type="checkbox"]{
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(2, 92, 117, 0.55);
+  border-radius: 4px;
+  display: inline-grid;
+  place-content: center;
+  background: #fff;
+}
+.gac-ui .gac-checkbox input[type="checkbox"]::before{
+  content: "";
+  width: 10px;
+  height: 6px;
+  transform: rotate(-45deg);
+  border-left: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+  opacity: 0;
+}
+.gac-ui .gac-checkbox input[type="checkbox"]:checked{
+  background: var(--gac-primary);
+  border-color: var(--gac-primary);
+}
+.gac-ui .gac-checkbox input[type="checkbox"]:checked::before{
+  opacity: 1;
+}
+
+
+
+/* =========================
+   Ajuda – Paleta (quadrado + nome) – compacto
+   ========================= */
+.gac-ui .gac-medal-palette{
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.gac-ui .gac-medal-palette__item{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.gac-ui .gac-medal-palette__swatch{
+  width: 90px;
+  height: 54px;
+  border-radius: 2px;
+}
+.gac-ui .gac-medal-palette__label{
+  font-size: 22px;
+  line-height: 1.1;
+}
+.gac-ui .gac-medal-palette__item.gac-medal-type-bronze .gac-medal-palette__swatch{ background: var(--gac-medal-bronze); }
+.gac-ui .gac-medal-palette__item.gac-medal-type-silver .gac-medal-palette__swatch{ background: var(--gac-medal-silver); }
+.gac-ui .gac-medal-palette__item.gac-medal-type-gold .gac-medal-palette__swatch{ background: var(--gac-medal-gold); }
+.gac-ui .gac-medal-palette__item.gac-medal-type-platinum .gac-medal-palette__swatch{ background: var(--gac-medal-platinum); }
+.gac-ui .gac-medal-palette__item.gac-medal-type-diamond .gac-medal-palette__swatch{ background: var(--gac-medal-diamond); }
+
+/* =========================
+   Tabelas – linhas de grade (Cadastro Profissional + Gamificação)
+   ========================= */
+.gac-ui table.widefat,
+.gac-ui .gac-table{
+  border-collapse: collapse;
+}
+.gac-ui table.widefat th,
+.gac-ui table.widefat td,
+.gac-ui .gac-table th,
+.gac-ui .gac-table td{
+  border: 1px solid var(--gac-border);
+}
+
+/* =========================
+   Gamificação (Profissional) – afastar ℹ️ do texto da direita
+   ========================= */
+.gac-ui .gac-gamification-topbar__right{
+  padding-right: 34px;
+}
+
+
+
+/* Paleta – remover fundos de outras regras (evita medalhas aparecendo atrás dos quadrados) */
+.gac-ui .gac-medal-palette__item{
+  background: none !important;
+  background-image: none !important;
+}
+.gac-ui .gac-medal-palette__swatch{
+  background-image: none !important;
+}
+
+
+/* === GAC | Botão secundário consistente === */
+.gac-ui .button.button-secondary{
+  border-color: rgba(0,0,0,.18);
+  background: rgba(0,0,0,.02);
+}
+.gac-ui .button.button-secondary:hover{
+  background: rgba(0,0,0,.04);
+}
+
+
+/* === GAC | Botão secundário (padrão do plugin) === */
+.button.gac-btn-secondary{
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 600;
+  border: 1px solid rgba(0,0,0,.14);
+  background: rgba(0,0,0,.02);
+}
+.button.gac-btn-secondary:hover{
+  background: rgba(0,0,0,.04);
+}

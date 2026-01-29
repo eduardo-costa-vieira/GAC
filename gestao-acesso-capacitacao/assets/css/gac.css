@@ -1,0 +1,325 @@
+:root {
+    /* Cores Principais (Paleta 1 e 2) */
+    --primary-dark: #2E4C59;    /* Azulpetro - Base e Títulos */
+    --primary-main: #077391;    /* Azulcinti - Destaques e Botões */
+    --primary-light: #088694;   /* Verde Castell - Hover */
+    
+    /* Cores de Status (Paleta 2) */
+    --status-pending: #F8D48D;  /* Amarellato Biscoito - Pendente */
+    --status-success: #067078;  /* Verde Susta - Concluído/Publicado */
+    --status-error: #736063;    /* Marsala Suave - Erro/Correção */
+    --bg-gray: #f4f7f6;
+    --text-muted: #606062;      /* Cinza 80 */
+}
+
+.gac-wrap {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 16px;
+    background: #f9fafb;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    font-family: -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+.gac-form p {
+    margin: 0 0 12px;
+}
+.gac-form label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+.gac-form input[type="text"],
+.gac-form input[type="email"],
+.gac-form input[type="password"] {
+    width: 100%;
+    max-width: 320px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+}
+.gac-form button {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+}
+.gac-message {
+    padding: 8px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+.gac-message.gac-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+.gac-message.gac-success {
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+.gac-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+.gac-table th,
+.gac-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+}
+.gac-table thead th {
+    background: #f3f4f6;
+    font-weight: 600;
+}
+/* Dashboard profissional – ajustes de tipografia */
+.gac-dashboard h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.gac-dashboard-intro {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.gac-dashboard-summary ul {
+    margin: 0 0 12px 18px;
+    padding: 0;
+    font-size: 14px;
+}
+
+.gac-dashboard-summary li {
+    margin-bottom: 2px;
+}
+
+.gac-dashboard-table {
+    font-size: 13px;
+}
+
+/* Feedback colaborativo – layout mais compacto */
+.gac-feedbacks h3 {
+    font-size: 18px;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+.gac-feedbacks-table {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.gac-feedbacks .gac-feedback-manager-form p {
+    margin-bottom: 6px;
+}
+
+.gac-feedback-dispute {
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #f9fafb;
+    border-left: 3px solid #e5e7eb;
+    font-size: 12px;
+}
+
+.gac-feedback-target {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #4b5563;
+}
+
+.gac-clip-icon {
+    margin-right: 4px;
+    font-size: 16px;
+}
+
+/* Campo de anexos menor */
+.gac-feedback-attachments {
+    width: 100%;
+    font-size: 12px;
+}
+
+/* Botões menores e com texto confortável */
+.gac-feedbacks .gac-btn,
+.gac-feedbacks .gac-btn-primary {
+    font-size: 13px;
+    padding: 6px 14px;
+}
+
+.gac-feedbacks .gac-btn-primary {
+    font-weight: 600;
+}
+
+/* Centralizar botão de envio no formulário do gestor */
+.gac-feedbacks .gac-feedback-manager-form .gac-submit-row {
+    text-align: center;
+}
+
+/* Ajuste do input de arquivos para não ficar gigante */
+.gac-feedbacks #gac_feedback_files {
+    max-width: 260px;
+    font-size: 13px;
+}
+
+/* Evita que temas deixem texto do botão invisível */
+.gac-feedbacks .button,
+.gac-feedbacks .button-primary {
+    color: inherit;
+}
+
+
+/* 0.8.23 – Ajuste fino de largura das colunas da tabela do profissional */
+.gac-feedbacks-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.gac-feedbacks-table th,
+.gac-feedbacks-table td {
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Data */
+.gac-feedbacks-table th:nth-child(1),
+.gac-feedbacks-table td:nth-child(1) {
+    width: 11%;
+}
+
+/* Tipo */
+.gac-feedbacks-table th:nth-child(2),
+.gac-feedbacks-table td:nth-child(2) {
+    width: 9%;
+}
+
+/* Título */
+.gac-feedbacks-table th:nth-child(3),
+.gac-feedbacks-table td:nth-child(3) {
+    width: 12%;
+}
+
+/* Instrução vinculada */
+.gac-feedbacks-table th:nth-child(4),
+.gac-feedbacks-table td:nth-child(4) {
+    width: 16%;
+}
+
+/* Mensagem e anexos: coluna flexível */
+.gac-feedbacks-table th:nth-child(5),
+.gac-feedbacks-table td:nth-child(5) {
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Status */
+.gac-feedbacks-table th:nth-child(6),
+.gac-feedbacks-table td:nth-child(6) {
+    width: 8%;
+}
+
+/* Ações */
+.gac-feedbacks-table th:nth-child(7),
+.gac-feedbacks-table td:nth-child(7) {
+    width: 8%;
+    text-align: center;
+}
+
+/* Garantir quebra de links */
+.gac-feedbacks-table td a {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+}
+
+
+
+/* Gamificação (medalhas e contribuições) */
+.gac-gamification { margin-top: 20px; }
+.gac-gamification-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.gac-gamification-card { background: #fff; border: 1px solid #e2e2e2; padding: 12px; border-radius: 6px; flex: 1 1 320px; }
+.gac-badge { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.gac-badge__icon { width: 48px; height: 48px; }
+.gac-badge__label { font-weight: 600; }
+.gac-medal-reason { margin: 6px 0 0; }
+.gac-contrib-counters { margin: 6px 0 0; }
+.gac-ranking .gac-badge { margin: 0; }
+
+.gac-badge-pending {
+    display: inline-block;
+    min-width: 22px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #d63638;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+
+/* Cards e grid (admin/profissional) */
+.gac-card{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    padding:16px;
+    margin-top:16px;
+}
+.gac-grid-2{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+}
+.gac-grid-2 > *{
+    flex:1 1 320px;
+}
+.gac-medal-card{
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    padding:16px;
+    background:#fff;
+}
+.gac-medal-title{
+    font-weight:600;
+    margin-bottom:10px;
+}
+.gac-medal-label{
+    margin-top:8px;
+    font-weight:600;
+}
+.gac-medal-meta{
+    margin-top:8px;
+    color:#374151;
+}
+.gac-medal-icon{
+    width:44px;
+    height:44px;
+    color:#9ca3af; /* default/empty outline */
+}
+.gac-medal-bronze{ color:#b45309; }
+.gac-medal-silver{ color:#6b7280; }
+.gac-medal-gold{ color:#d97706; }
+.gac-medal-platinum{ color:#4b5563; }
+.gac-medal-diamond{ color:#2563eb; }
+
+
+/* GAC Frontend basic UI (tabs/cards) */
+.gac-wrap{width:100%;max-width:100%;margin:0 auto;padding:16px;box-sizing:border-box}
+.gac-card{background:#fff;border:1px solid var(--primary-dark);border-radius:10px;padding:16px;margin-top:16px}
+.gac-tabs{display:flex;gap:10px;border-bottom:1px solid var(--primary-dark);flex-wrap:wrap}
+.gac-tabs a.tab-button{display:inline-flex;align-items:center;text-decoration:none;padding:10px 14px;border:1px solid transparent;border-bottom:none;border-radius:12px 12px 0 0;color:var(--primary-dark)}
+.gac-tabs a.tab-button.active{background:#fff;border-color:var(--primary-dark);color:var(--primary-main);font-weight:600}
+
+
+/* GAC Front UI using palette */
+.gac-wrap{width:100%;max-width:1200px;margin:0 auto;padding:16px;box-sizing:border-box}
+.gac-card{background:#fff;border:1px solid rgba(46,76,89,0.18);border-radius:12px;padding:16px;box-sizing:border-box}
+.gac-tabs{display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(46,76,89,0.18);margin-bottom:12px}
+.gac-tabs a.tab-button{padding:10px 14px;text-decoration:none;border-radius:12px 12px 0 0;color:var(--primary-dark);font-weight:700;opacity:0.75}
+.gac-tabs a.tab-button.active{opacity:1;color:var(--primary-main);border-bottom:3px solid var(--status-pending)}
+table.widefat{margin-top:12px}

@@ -1,0 +1,675 @@
+:root {
+    /* Cores Principais (Paleta 1 e 2) */
+    --primary-dark: #2E4C59;    /* Azulpetro - Base e Títulos */
+    --primary-main: #077391;    /* Azulcinti - Destaques e Botões */
+    --primary-light: #088694;   /* Verde Castell - Hover */
+    
+    /* Cores de Status (Paleta 2) */
+    --status-pending: #F8D48D;  /* Amarellato Biscoito - Pendente */
+    --status-success: #067078;  /* Verde Susta - Concluído/Publicado */
+    --status-error: #736063;    /* Marsala Suave - Erro/Correção */
+    --bg-gray: #f4f7f6;
+    --text-muted: #606062;      /* Cinza 80 */
+}
+
+/* Variáveis CSS para cores */
+        .gac-admin-dashboard-body {
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 30px;
+            background-color: var(--light-bg);
+            color: #333;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h2 {
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 20px;
+        }
+        
+        /* Estilos de Abas (Tabs) */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 0;
+            overflow-x: auto;
+        }
+        .tab-button {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            background-color: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap; 
+        }
+        .tab-button:hover {
+            color: var(--primary-color);
+        }
+        .tab-button.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            background-color: var(--active-tab-bg);
+        }
+
+        /* Conteúdo das Abas */
+        .tab-content {
+            background: var(--active-tab-bg);
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        .tab-pane {
+            display: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* --- ESTILOS COMPARTILHADOS --- */
+        .form-section h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .form-group {
+            margin-bottom: 10px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-direction: column; 
+            align-items: flex-start;
+        }
+        .form-group label {
+            min-width: 150px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 2px;
+        }
+        .form-group input, .form-group select, .form-group textarea, .form-group input[type="datetime-local"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            width: 100%; 
+            box-sizing: border-box;
+        }
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        
+        /* Estilos de Tabela para Cadastro e Painel Global */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden; 
+        }
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .data-table thead th {
+            background-color: #e9ecef;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        
+        /* NOVO ESTILO: Mensagem de Estado Vazio */
+        .no-data-message {
+    padding: 24px;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 8px;
+    text-align: center;
+    color: rgba(0,0,0,0.65);
+    font-size: 1em;
+    margin-top: 16px;
+    background-color: #fff;
+}
+.data-list-container {
+            min-height: 200px; /* Garante espaço para a mensagem de vazio */
+        }
+
+
+        /* --- ESTILOS PAINEL GLOBAL (painel - admin.html) --- */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #fff; 
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .status-pendente {
+            background-color: #e9ecef;
+            color: #495057;
+            border: 1px solid #ced4da;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+.status-disputa { 
+            background-color: var(--status-pending); 
+            color: #856404; 
+            border: 1px solid var(--warning-color); 
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: none;
+        }
+        .actions-btn-warning {
+            background-color: var(--warning-color);
+            color: #333;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+        }
+
+        /* --- ESTILOS JULGAMENTO DISPUTA (feedback - disputa - admin.html) --- */
+        .feedback-container-disputa {
+            display: flex;
+            gap: 30px;
+            max-width: 100%; 
+            margin: 0;
+            padding: 0;
+        }
+        .feedback-main-content-disputa {
+            flex: 3;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: none;
+        }
+        .feedback-sidebar-disputa {
+            flex: 1;
+            padding-top: 30px;
+        }
+        .status-julgamento { 
+            background: var(--status-pending); 
+            color: #ef6c00;
+            border: 1px solid #ffb74d;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+        .feedback-admin-message {
+            background-color: #f7f9fc;
+            border-left: 5px solid var(--primary-color);
+        }
+        .user-message {
+            background-color: var(--status-pending); 
+            border-left: 5px solid var(--warning-color);
+        }
+        .action-form-disputa {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+        }
+        .form-options-disputa {
+            display: flex;
+            justify-content: flex-end; 
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn-success {
+            background-color: var(--success-color); 
+            color: #fff;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    
+
+/* Gamificação (admin) */
+.gac-badge-pending {
+    display: inline-block;
+    min-width: 22px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #d63638;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    vertical-align: middle;
+}
+.gac-badge { display: flex; align-items: center; gap: 10px; }
+.gac-badge__icon { width: 40px; height: 40px; }
+.gac-badge__label { font-weight: 600; }
+
+
+        /* Links (tabs como <a>) */
+        .tabs a.tab-button {
+            text-decoration: none;
+        }
+        .tabs a.tab-button:focus {
+            box-shadow: none;
+            outline: none;
+        }
+
+
+/* Ajustes de tabela (Admin) */
+.gac-th-center{ text-align:center; }
+.gac-admin-dashboard-body table th{ text-align:center; }
+.gac-admin-dashboard-body table td.actions-col{ text-align:center; }
+.gac-admin-dashboard-body table td.date-col{ white-space:nowrap; }
+
+
+/* Julgamento: fonte mais confortável */
+.gac-judge-box, .gac-judge-box p, .gac-judge-box div{ font-size:16px; }
+.gac-judge-box textarea{ font-size:16px; }
+
+
+/* Fonte dentro dos quadros (conteúdo) */
+.gac-feedback-box .box-content,
+.gac-judge-box .box-content,
+.gac-feedback-box .gac-box-body,
+.gac-judge-box .gac-box-body{ font-size:16px; line-height:1.5; }
+.gac-feedback-box p,
+.gac-judge-box p{ font-size:16px; line-height:1.5; }
+
+/* Fonte base em formulários e conteúdos (sem mexer em títulos) */
+.gac-admin-dashboard-body select,
+.gac-admin-dashboard-body input[type="text"],
+.gac-admin-dashboard-body input[type="number"],
+.gac-admin-dashboard-body textarea{
+    font-size:16px;
+    line-height:1.5;
+}
+.gac-feedback-box .gac-box-body,
+.gac-judge-box .gac-box-body{
+    font-size:16px;
+    line-height:1.6;
+}
+
+
+/* === GAC: Status text-only (no pill/badge) === */
+
+/* === GAC | Status (Pílulas) === */
+.status-tag{
+  display:inline-flex !important;
+  align-items:center !important;
+  padding:4px 10px !important;
+  border-radius:999px !important;
+  font-size:12px !important;
+  font-weight:700 !important;
+  border:1px solid var(--gac-border) !important;
+  background:rgba(96, 96, 98, 0.06) !important;
+  color:var(--gac-text) !important;
+}
+.status-pendente{
+  background: rgba(222, 190, 127, 0.28) !important;
+  border-color: rgba(222, 190, 127, 0.55) !important;
+  color: #6a4b00 !important;
+}
+.status-disputa{
+  background: rgba(255, 197, 0, 0.18) !important;
+  border-color: rgba(255, 197, 0, 0.45) !important;
+  color: #7a5200 !important;
+}
+.status-julgamento,
+.status-concluido{
+  background: rgba(33, 195, 123, 0.15) !important;
+  border-color: rgba(33, 195, 123, 0.35) !important;
+  color: #0f5a36 !important;
+}
+
+/* ============================================ */
+
+/* === GAC: Novo Feedback submit align === */
+.btn-feedback-submit{
+    float:right;
+    margin-top: 12px;
+}
+/* keep layout after float */
+.gac-admin-dashboard-body form:after{
+    content:"";
+    display:block;
+    clear:both;
+}
+/* ===================================== */
+
+/* === GAC: Btn submit right align (Novo Feedback) === */
+.btn-feedback-submit{
+    float: right;
+    margin-top: 20px; /* same as .btn-submit */
+}
+/* ================================================ */
+
+/* === GAC UI Option 1 (WP-style) === */
+.gac-admin-dashboard-body .button.button-primary,
+.gac-manager-dashboard-body .button.button-primary{
+    text-decoration: none;
+}
+.gac-admin-dashboard-body .button.button-primary:hover,
+.gac-admin-dashboard-body .button.button-primary:focus,
+.gac-manager-dashboard-body .button.button-primary:hover,
+.gac-manager-dashboard-body .button.button-primary:focus{
+    color: #fff;
+}
+/* items pills */
+.gac-item-pill{
+    display: inline-block;
+    padding: 6px 8px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+.gac-item-pill:hover{
+    text-decoration: none;
+}
+/* ================================== */
+
+.gac-admin-dashboard-body .nav-tab-wrapper{
+    margin-bottom: 0;
+
+    border-bottom: 1px solid #c3c4c7;
+}
+.gac-admin-dashboard-body .nav-tab{
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-bottom: none;
+    margin: 0 6px 0 0;
+    padding: 8px 14px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--primary-dark);
+}
+.gac-admin-dashboard-body .nav-tab:hover{
+    color: var(--primary-main);
+}
+.gac-admin-dashboard-body .nav-tab.nav-tab-active{
+    background: #fff;
+    border-bottom: 1px solid #fff;
+    color: var(--primary-main);
+}
+/* ======================================= */
+
+/* === GAC Button hover fix (prevent link hover overrides) === */
+.gac-admin-dashboard-body a.button,
+.gac-admin-dashboard-body a.button-primary,
+.gac-manager-dashboard-body a.button,
+.gac-manager-dashboard-body a.button-primary{
+    text-decoration: none;
+}
+.gac-admin-dashboard-body .button.button-primary:hover,
+.gac-admin-dashboard-body .button.button-primary:focus,
+.gac-admin-dashboard-body a.button.button-primary:hover,
+.gac-admin-dashboard-body a.button.button-primary:focus{
+    color: #fff;
+}
+/* ======================================= */
+
+.gac-item-pill.is-selected{
+    outline: 2px solid var(--primary-main);
+    border-color: var(--primary-main);
+}
+
+/* === GAC Items multi-select === */
+#gac_instruction_items_list{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.gac-item-row{
+    padding: 6px 8px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background: #fff;
+    min-height: 44px;
+}
+.gac-item-row.is-selected{
+    border-color: var(--primary-main);
+    outline: 1px solid rgba(34,113,177,.20);
+}
+.gac-item-row input[type="checkbox"]{
+    margin-top: 2px;
+}
+.gac-item-row .gac-item-text{
+    font-size: 12px;
+    line-height: 1.25;
+    cursor: pointer;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+.gac-item-row .gac-item-actions{
+    margin-top: 2px;
+}
+.gac-item-link{
+    font-size: 11px;
+    text-decoration: none;
+}
+.gac-item-link:hover{
+    text-decoration: underline;
+}
+/* ============================== */
+
+/* Active tab underline (Admin dashboard) */
+.gac-admin-dashboard-body .nav-tab{
+    position: relative;
+}
+.gac-admin-dashboard-body .nav-tab.nav-tab-active:after{
+    content:'';
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:-1px;
+    height:3px;
+    background:var(--primary-main);
+}
+
+
+/* Instruction items selector (fixed checkbox column) */
+#gac_instruction_items_list .gac-instruction-item{
+  display:grid;
+  grid-template-columns: 22px 1fr;
+  gap:12px;
+  align-items:flex-start;
+}
+#gac_instruction_items_list .gac-item-checkbox{
+  width:16px !important;
+  height:16px !important;
+  margin-top:6px;
+  flex:0 0 16px;
+}
+
+
+/* FIX: checkbox não pode herdar estilo de input text (tamanho fixo) */
+#gac_instruction_items_list input[type=checkbox]{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;max-width:16px!important;max-height:16px!important;display:inline-block!important;appearance:auto!important;-webkit-appearance:checkbox!important;}
+#gac_instruction_items_list .gac-instruction-item{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:flex-start}
+#gac_instruction_items_list .gac-item-checkbox{margin-top:6px}
+#gac_instruction_items_list .gac-instruction-item{
+  display:grid !important;
+  grid-template-columns:22px 1fr !important;
+  gap:12px !important;
+  align-items:flex-start !important;
+}
+#gac_instruction_items_list .gac-instruction-item > input[type=checkbox]{
+  width:16px !important;
+  height:16px !important;
+  min-width:16px !important;
+  min-height:16px !important;
+  max-width:16px !important;
+  max-height:16px !important;
+  margin-top:6px !important;
+  appearance:auto !important;
+  -webkit-appearance:checkbox !important;
+}
+#gac_instruction_items_list .gac-instruction-item.is-selected{
+  outline:2px solid var(--primary-main);
+  outline-offset:2px;
+  border-radius:10px;
+}
+
+
+/* === GAC | Dashboard de Equipes (Acessos) === */
+.gac-teams-dashboard{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.gac-team-card{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:12px;
+  padding:12px 14px;
+  min-width:240px;
+  flex:1;
+}
+.gac-team-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:8px;
+}
+.gac-team-name{
+  font-weight:700;
+}
+.gac-team-count{
+  font-weight:600;
+  opacity:.8;
+}
+.gac-team-bar{
+  height:10px;
+  background:rgba(0,0,0,.08);
+  border-radius:999px;
+  overflow:hidden;
+}
+.gac-team-bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,#1b5bd6,#21c37b);
+  border-radius:999px;
+}
+
+
+/* === GAC | Dashboard Equipes (Acessos) === */
+.plugin-status-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:25px;
+  padding:20px;
+  background:#fff;
+  border:1px solid #e0e0e0;
+  border-radius:14px;
+  margin: 16px 0 18px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.status-item{
+  flex:1;
+  min-width:220px;
+  padding:14px 16px;
+  border:1px solid #e0e0e0;
+  border-radius:12px;
+  background:#fafafa;
+}
+.status-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.status-label{
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+}
+.status-number{
+  font-weight:700;
+  font-size:15px;
+}
+.status-number small{
+  font-size:12px;
+  font-weight:600;
+  opacity:.75;
+  margin-left:2px;
+}
+.status-bar-bg{
+  width:100%;
+  height:10px;
+  background:#e5e5e5;
+  border-radius:999px;
+  overflow:hidden;
+}
+.status-bar-fill{
+  height:100%;
+  border-radius:999px;
+}
+.color-vinho{ color: #47373A; }
+.bg-vinho{ background-color: #47373A; }
+.color-azulpetro{ color: #2E4C59; }
+.bg-azulpetro{ background-color: #2E4C59; }
+.color-azulcinti{ color: #077391; }
+.bg-azulcinti{ background-color: #077391; }
+.color-verdecastell{ color: #088694; }
+.bg-verdecastell{ background-color: #088694; }
+.color-azulnetuno{ color: #476F82; }
+.bg-azulnetuno{ background-color: #476F82; }
+.color-verdesusta{ color: #067078; }
+.bg-verdesusta{ background-color: #067078; }
+
+
+/* === Force clean no-data pattern (override legacy yellow) === */
+.no-data-message,
+.gac-no-data,
+.gac-empty,
+.gac-empty-state {
+    background: #fff !important;
+    border: 1px solid rgba(0,0,0,0.08) !important;
+    border-radius: 8px !important;
+    color: rgba(0,0,0,0.65) !important;
+}
+.no-data-message:before,
+.gac-no-data:before,
+.gac-empty:before,
+.gac-empty-state:before {
+    display: none !important;
+}
